@@ -1,0 +1,30 @@
+name: Build WIPad.dylib
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build dylib
+        run: |
+          chmod +x build.sh
+          ./build.sh
+          file WIPad.dylib
+          ls -lh WIPad.dylib
+
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: WIPad-dylib
+          path: WIPad.dylib
+          if-no-files-found: error
