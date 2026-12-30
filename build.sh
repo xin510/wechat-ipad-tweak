@@ -2,7 +2,7 @@
 # Build WIPad.dylib on macOS with Xcode installed. No Theos / Substrate needed:
 # the tweak uses plain Objective-C runtime swizzling, so it works as a bare
 # dylib injected by TrollFools into a TrollStore / App Store WeChat.
-set -euo pipefail
+set -euxo pipefail
 cd "$(dirname "$0")"
 
 SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
@@ -10,7 +10,7 @@ OUT="WIPad.dylib"
 
 clang -arch arm64 \
   -isysroot "$SDK" \
-  -miphoneos-version-min=14.0 \
+  -miphoneos-version-min=15.0 \
   -fobjc-arc \
   -dynamiclib \
   -install_name "@rpath/$OUT" \
