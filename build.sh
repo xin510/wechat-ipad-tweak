@@ -19,12 +19,14 @@ if ! clang -arch arm64 \
   -framework Foundation \
   -framework UIKit \
   -framework AVFoundation \
+  -framework AVFAudio \
+  -framework CoreGraphics \
   -o "$OUT" \
   Sources/WIPad.m 2>build.log; then
   cat build.log
   # Surface the compiler errors as annotations so they are visible
   # through the public API without opening the full log.
-  grep -E "error:|warning: .*deprecated|ld:|clang:" build.log | head -20 | while IFS= read -r line; do
+  grep -E "error:|warning: .*deprecated|ld:|clang:|Undefined symbols|^\s+\"" build.log | head -20 | while IFS= read -r line; do
     esc=$(printf '%s' "$line" | sed 's/%/%25/g')
     echo "::error::$esc"
   done
